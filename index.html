@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High-Trust Course Landing</title>
+
+<style>
+:root{
+  --primary:#003366; /* Deep Navy */
+  --accent:#0077B6;  /* Trust Blue */
+  --bg:#F0F4F8;      /* Light Grey */
+  --text:#0B1D3A;    /* Dark Text */
+  --surface:#FFFFFF;  /* White cards */
+}
+body{
+  margin:0;
+  font-family:'Roboto', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  background:var(--surface);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.navbar a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  transition:color 0.3s;
+}
+.navbar a:hover{color:var(--accent);}
+
+section{display:none;padding:80px 40px;min-height:100vh;opacity:0;transition:opacity 0.6s;}
+section.active{display:block;opacity:1;}
+
+.hero h1{font-size:46px;margin-bottom:20px;}
+.hero p{font-size:18px;margin-bottom:20px;}
+.cta{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 28px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.cta:hover{
+  transform:scale(1.05);
+  box-shadow:0 6px 15px rgba(0,119,182,0.4);
+}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px;}
+.card{background:var(--surface);padding:25px;border-radius:10px;transition:transform 0.3s,box-shadow 0.3s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,119,182,0.2);}
+.price{font-size:36px;color:var(--accent);}
+.price-card{text-align:center;padding:30px;background:var(--surface);border-radius:12px;transition:transform 0.3s,box-shadow 0.3s;}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,119,182,0.2);}
+.price-card.highlight{border:2px solid var(--accent);}
+footer{text-align:center;padding:20px;background:var(--bg);opacity:0.8;}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">TrustLearn</div>
+  <nav>
+    <a onclick="showSection('hero')">Home</a>
+    <a onclick="showSection('features')">Features</a>
+    <a onclick="showSection('pricing')">Pricing</a>
+  </nav>
+</header>
+
+<section id="hero" class="active hero">
+  <h1 id="course-title">Professional Mastery Program</h1>
+  <p id="course-description">Gain reliable skills with structured, trusted methodologies. Ideal for professionals seeking credibility and proven results.</p>
+  <button class="cta" onclick="scrollToSection('features')" id="cta-text">Enroll Safely</button>
+
+  <div class="grid benefits">
+    <div class="card" id="benefit1"></div>
+    <div class="card" id="benefit2"></div>
+    <div class="card" id="benefit3"></div>
+  </div>
+</section>
+
+<section id="features">
+  <h1>Course Features</h1>
+  <p>Modules dynamically powered via JSON-ready mock data.</p>
+  <div id="features-container" class="grid"></div>
+</section>
+
+<section id="pricing">
+  <h1>Pricing & Plans</h1>
+  <div class="grid pricing-grid">
+    <div class="price-card" id="tier1"></div>
+    <div class="price-card highlight" id="tier2"></div>
+    <div class="price-card" id="tier3"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 TrustLearn. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function scrollToSection(id){showSection(id);window.scrollTo({top:0,behavior:'smooth'});}
+
+const jsonData={
+  "courseTitle":"Professional Mastery Program",
+  "courseDescription":"Gain reliable skills with structured, trusted methodologies. Ideal for professionals seeking credibility and proven results.",
+  "ctaText":"Enroll Safely",
+  "benefits":["Structured professional modules","Expert-led guidance","Verified certification"],
+  "features":[
+    {"title":"Step-by-Step Curriculum","description":"Learn in a systematic and proven approach."},
+    {"title":"Mentor Support","description":"Get guidance from certified industry experts."},
+    {"title":"Case Studies","description":"Practical examples of real-world success."}
+  ],
+  "pricing":[
+    {"name":"Basic","price":"$0","desc":"Trial access to initial lessons"},
+    {"name":"Pro","price":"$89/mo","desc":"Full curriculum + support"},
+    {"name":"Elite","price":"$299/mo","desc":"Complete package with certification and mentorship"}
+  ],
+  "gumroadLink":"https://gumroad.com/mock-trust-course"
+};
+
+document.getElementById('course-title').innerText=jsonData.courseTitle;
+document.getElementById('course-description').innerText=jsonData.courseDescription;
+document.getElementById('cta-text').innerText=jsonData.ctaText;
+
+jsonData.benefits.forEach((b,i)=>{
+  const id='benefit'+(i+1);
+  document.getElementById(id).innerHTML=`<h3>Benefit ${i+1}</h3><p>${b}</p>`;
+});
+
+const featuresContainer=document.getElementById('features-container');
+jsonData.features.forEach(f=>{
+  const c=document.createElement('div');
+  c.className='card';
+  c.innerHTML=`<h3>${f.title}</h3><p>${f.description}</p>`;
+  featuresContainer.appendChild(c);
+});
+
+['tier1','tier2','tier3'].forEach((id,i)=>{
+  const t=jsonData.pricing[i];
+  document.getElementBy
